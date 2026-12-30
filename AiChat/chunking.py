@@ -42,9 +42,9 @@ class chunk:
             metadatas=[{"source": c["source"], "page": c["page"]} for c in chunks],
         )
 
-    def find_most_similar_chunk(self, query:str):
+    def find_most_similar_chunk(self, query: str, top_k: int = 5):
         query_tokens = self.voyage_ai_client.embed_query(query)
-        results = self.collections.query(query_embeddings=query_tokens, n_results = 5)
+        results = self.collections.query(query_embeddings=query_tokens, n_results=top_k)
         return results
 
 

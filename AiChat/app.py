@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from contextlib import asynccontextmanager
 from chat import chat_router
 from auth import auth_router
@@ -24,6 +24,14 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+
+# @app.middleware("http")
+# async def handle_auth(request: Request, call_next):
+#     print("middleware before request")
+#     response = await call_next(request)
+#     print("middleware after request")
+#     return response
+
 
 app.include_router(auth_router)
 app.include_router(chat_router)

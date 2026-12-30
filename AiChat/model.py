@@ -32,3 +32,17 @@ class QueryResponse(BaseModel):
     source: str = Field(..., description="from which pdf the chunk is referred")
     page: int = Field(..., description="page number")
     score: float = Field(..., description="cosine similarity (1 - cosine distance)")
+
+class AskRequestModel(BaseModel):
+    question: str
+    top_k: int = Field(default=5, ge=1)
+
+class Source(BaseModel):
+    source: str
+    page: int
+    score: float
+
+class AskResponse(BaseModel):
+    answer: str 
+    sources: List[Source]
+
